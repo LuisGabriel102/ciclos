@@ -23,6 +23,10 @@
   .classe.elim { border-color:var(--verm); background:#241413; }
   .classe.elim .nome { text-decoration:line-through; color:#e08a87; }
   .classe.manter { border-color:var(--verde); }
+  .foto { display:block; width:100%; height:300px; object-fit:contain; background:radial-gradient(circle at 50% 40%, #3a2f1c 0%, #14110c 75%); border-radius:10px; margin-bottom:10px; cursor:zoom-in; }
+  .classe.elim .foto { filter:grayscale(1) brightness(.6); }
+  #zoom { position:fixed; inset:0; background:#000d; display:none; align-items:center; justify-content:center; z-index:9; cursor:zoom-out; }
+  #zoom img { max-width:95vw; max-height:92vh; }
   .topo { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
   .nome { font-size:1.35rem; color:var(--ouro2); font-weight:bold; }
   .nivel { color:var(--apagado); font-size:.95rem; white-space:nowrap; }
@@ -65,7 +69,7 @@
   Por isso, na v1, <b>3 classes originais saem</b> para dar lugar às 3 classes novas abaixo.</p>
   <p>Em cada classe: <b>❌ Eliminar</b> (marque exatamente 3) e, se quiser, <b>✅ Manter com certeza</b> nas que você não abre mão.
   No fim, escreva o que quiser e aperte <b>Enviar escolha</b> — eu recebo direto, você não precisa me mandar nada.</p>
-  <p class="aviso">Os números são os atributos iniciais do jogo original. Os nomes de armas estão descritos em português simples; os nomes oficiais em PT-BR eu confiro na dissecação.</p>
+  <p class="aviso">Fotos: wiki do Elden Ring no Fandom. Os números são os atributos iniciais do jogo original. Toque na foto para ver grande. Os nomes de armas estão descritos em português simples; os nomes oficiais em PT-BR eu confiro na dissecação.</p>
 </div>
 
 <div class="caixa">
@@ -80,6 +84,8 @@
 <div class="grade" id="grade"></div>
 
 </main>
+
+<div id="zoom" onclick="this.style.display='none'"><img alt=""></div>
 
 <div class="rodape">
   <div class="dentro">
@@ -138,6 +144,7 @@ function desenhar() {
     const d = document.createElement('div');
     d.className = 'classe' + (estado[c.id] ? ' ' + estado[c.id] : '');
     d.innerHTML = (c.selo ? `<span class="selo">⭐ ${c.selo}</span>` : (c.sugestao ? '<span class="selo" style="background:#7a6a4a;color:#fff">minha sugestão p/ sair</span>' : '')) +
+      `<img class="foto" src="img/${c.id}.png" alt="${c.nome}" loading="lazy" data-zoom="img/${c.id}.png">` +
       `<div class="topo"><span class="nome">${c.nome}</span><span class="nivel">Nível ${c.nivel}</span></div>` +
       `<div class="estilo">${c.estilo}</div>` +
       c.a.map((v, i) => `<div class="atr"><span>${ATR[i]}</span><div class="barra"><i class="${v === max && v > 10 ? 'alto' : ''}" style="width:${(v / 16) * 100}%"></i></div><span class="num">${v}</span></div>`).join('') +
@@ -147,6 +154,7 @@ function desenhar() {
       `<button class="b-manter ${estado[c.id] === 'manter' ? 'on' : ''}" data-id="${c.id}" data-v="manter">✅ Manter com certeza</button></div>`;
     g.appendChild(d);
   }
+  g.querySelectorAll('.foto').forEach(f => f.onclick = () => { const z = document.getElementById('zoom'); z.querySelector('img').src = f.dataset.zoom; z.style.display = 'flex'; });
   g.querySelectorAll('button').forEach(b => b.onclick = () => marcar(b.dataset.id, b.dataset.v));
   const elim = CLASSES.filter(c => estado[c.id] === 'elim');
   const cont = document.getElementById('contador');
