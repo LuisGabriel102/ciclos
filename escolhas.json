@@ -1,0 +1,13 @@
+[
+ {
+  "tipo": "classes",
+  "t": 1796341744348,
+  "eliminar": [
+   "Bandido",
+   "Profeta",
+   "Prisioneiro"
+  ],
+  "manter": [],
+  "comentario": "elimine tambem o guerreiro eu tirei o prisioneiro porque ele é muito feio e a espada dele é pessima"
+ }
+]

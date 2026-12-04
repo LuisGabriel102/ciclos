@@ -72,7 +72,28 @@
   <p class="aviso">Fotos: wiki do Elden Ring no Fandom. Os números são os atributos iniciais do jogo original. Toque na foto para ver grande. Os nomes de armas estão descritos em português simples; os nomes oficiais em PT-BR eu confiro na dissecação.</p>
 </div>
 
+<div class="caixa" style="border-color:#5cb85c">
+  <h2>📬 Sua escolha recebida</h2>
+  <p>Saem <b>4 classes originais</b>: Bandido, Profeta, Prisioneiro e Guerreiro. Ficam: Vagabundo, Herói, Astrólogo, Samurai, Confessor e Desventurado.
+  Abaixo, escolha as <b>4 classes novas</b> que entram no lugar (ou 5, se quiser tirar mais uma original).</p>
+</div>
+
 <div class="caixa">
+  <h2>✨ Classes novas: escolha 4 (ou 5)</h2>
+  <p class="aviso">As fotos mostram o VISUAL que cada classe usaria (armaduras que já existem no jogo). Os atributos são a minha proposta; dá para ajustar depois. Toque na foto para ver grande.</p>
+</div>
+<div class="grade" id="gradeNovas"></div>
+<div class="caixa">
+  <div class="contador" id="contNovas"></div>
+  <textarea id="comNovas" placeholder="Comentário (opcional): ideia de outra classe, mudar o visual..."></textarea>
+  <p><button id="enviarNovas" style="background:#d8b55b;color:#1a140a;font-weight:bold;border:none;max-width:280px" disabled>Enviar classes novas</button></p>
+  <div id="statusNovas" class="aviso"></div>
+</div>
+
+<div class="caixa">
+  <h2>📜 As 10 classes originais (escolha anterior)</h2>
+</div>
+<div class="caixa" style="display:none">
   <h2>✨ As 3 classes novas (entram no lugar das eliminadas)</h2>
   <div class="novas">
     <div class="nova"><b>🌕⚔️ Cavaleiro Lunar</b><br>Espada + escudo + cajado. Inteligência e Força. Feito para o cavaleiro-mago. Família favorita: Rennala.</div>
@@ -192,5 +213,6 @@ document.getElementById('enviar').onclick = async () => {
 
 desenhar();
 </script>
+<script src="novas.js"></script>
 </body>
 </html>
