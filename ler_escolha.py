@@ -24,6 +24,6 @@ for linha in urllib.request.urlopen(req, timeout=30).read().decode('utf-8').spli
 banco.sort(key=lambda e: e['t'])
 json.dump(banco, open(ARQ, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for e in banco:
-    print(e.get('tipo'), '| eliminar:', e.get('eliminar'), '| manter:', e.get('manter'), '| comentário:', e.get('comentario'))
+    print(e.get('tipo'), '| eliminar:', e.get('eliminar'), '| manter:', e.get('manter'), '| escolhidas:', e.get('escolhidas'), '| comentário:', e.get('comentario'))
 if not banco:
     print('nenhuma escolha recebida ainda')
