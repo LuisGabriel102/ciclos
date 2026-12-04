@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legado — painel da obra</title>
+<style>
+  :root { --ouro:#d8b55b; --ouro2:#f3dc95; --fundo:#0f0d0a; --card:#1b1712; --borda:#3a3123; --texto:#e9e2d2; --apagado:#9c917c; --verde:#5cb85c; --azul:#5b9bd8; --cinza:#6b6457; --verm:#d9534f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(circle at 50% -10%, #2a2215 0%, var(--fundo) 60%); color:var(--texto); font-family:Georgia,"Times New Roman",serif; line-height:1.5; }
+  header { text-align:center; padding:28px 16px 6px; }
+  h1 { color:var(--ouro2); letter-spacing:3px; margin:0; font-size:2rem; text-shadow:0 0 18px #d8b55b55; }
+  .sub { color:var(--apagado); margin-top:4px; }
+  main { max-width:1100px; margin:0 auto; padding:0 14px 80px; }
+  .caixa { background:var(--card); border:1px solid var(--borda); border-radius:12px; padding:16px 18px; margin:16px 0; }
+  .caixa h2 { color:var(--ouro); margin:0 0 10px; font-size:1.25rem; }
+  .fases { display:flex; flex-wrap:wrap; gap:8px; }
+  .fase { flex:1 1 150px; border-radius:10px; padding:10px; text-align:center; border:2px solid var(--borda); background:#14110c; }
+  .fase .ic { font-size:2rem; display:block; }
+  .fase.feita { border-color:var(--verde); }
+  .fase.agora { border-color:var(--ouro); box-shadow:0 0 12px #d8b55b55; }
+  .fase.espera { opacity:.6; }
+  .fase small { color:var(--apagado); display:block; }
+  .numeros { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
+  .num { background:#14110c; border-radius:10px; padding:12px; text-align:center; }
+  .num b { display:block; font-size:1.7rem; color:var(--ouro2); }
+  .num span { color:var(--apagado); font-size:.9rem; }
+  .placar { display:flex; height:34px; border-radius:8px; overflow:hidden; margin:8px 0; font-weight:bold; }
+  .placar div { display:flex; align-items:center; justify-content:center; color:#111; }
+  .leg { display:flex; flex-wrap:wrap; gap:14px; font-size:.95rem; }
+  .leg i { display:inline-block; width:14px; height:14px; border-radius:3px; vertical-align:-2px; margin-right:4px; }
+  .classes { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
+  .cl { background:#14110c; border:2px solid var(--borda); border-radius:10px; padding:8px; text-align:center; }
+  .cl.nova { border-color:var(--ouro); }
+  .cl img { width:100%; height:190px; object-fit:contain; background:radial-gradient(circle at 50% 40%, #3a2f1c 0%, #14110c 75%); border-radius:8px; cursor:zoom-in; }
+  .cl b { color:var(--ouro2); display:block; }
+  .cl small { color:var(--apagado); }
+  .fam { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; }
+  .f { background:#14110c; border-radius:10px; padding:10px; text-align:center; }
+  .f .ic { font-size:2.2rem; display:block; }
+  .f b { color:var(--ouro2); }
+  .cadeado { text-align:center; font-size:1.1rem; padding:18px; border:2px dashed var(--ouro); border-radius:12px; background:#221c12; }
+  .cadeado .ic { font-size:3rem; display:block; }
+  ul.ferr { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:8px; }
+  ul.ferr li { background:#14110c; border-radius:10px; padding:10px 12px; }
+  ul.ferr li b { color:var(--ouro2); }
+  .rodape { text-align:center; color:var(--apagado); font-size:.9rem; margin-top:24px; }
+  a { color:var(--ouro2); }
+  #zoom { position:fixed; inset:0; background:#000d; display:none; align-items:center; justify-content:center; z-index:9; cursor:zoom-out; }
+  #zoom img { max-width:95vw; max-height:92vh; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚜️ LEGADO — PAINEL DA OBRA</h1>
+  <div class="sub">O modo roguelike do Elden Ring · atualizado em <b>04/12/2026, madrugada</b> · sem spoiler 🔒</div>
+</header>
+<main>
+
+<section class="caixa">
+  <h2>🗺️ Em que fase estamos</h2>
+  <div class="fases">
+    <div class="fase feita"><span class="ic">🧰</span><b>Ferramentas</b><small>✅ feita 03/12</small></div>
+    <div class="fase feita"><span class="ic">📚</span><b>Catalogar o jogo</b><small>✅ feita na noite 03→04/12</small></div>
+    <div class="fase feita"><span class="ic">🔬</span><b>Perguntas técnicas</b><small>✅ 29 de 38 resolvidas</small></div>
+    <div class="fase agora"><span class="ic">🛠️</span><b>Montar o mod</b><small>⏳ planilhas prontas, falta juntar</small></div>
+    <div class="fase espera"><span class="ic">🎮</span><b>Prova de vida no PS4</b><small>espera o PS4 voltar</small></div>
+    <div class="fase espera"><span class="ic">🏆</span><b>Jogar a 1ª corrida</b><small>o grande dia</small></div>
+  </div>
+</section>
+
+<section class="caixa">
+  <h2>📚 O jogo inteiro catalogado</h2>
+  <div class="numeros">
+    <div class="num"><b>2.045.251</b><span>📜 textos (21 idiomas, com PT-BR)</span></div>
+    <div class="num"><b>179.358</b><span>📊 linhas de tabela (armas, itens, efeitos…)</span></div>
+    <div class="num"><b>737.548</b><span>🌍 peças espalhadas pelos mapas</span></div>
+    <div class="num"><b>107.618</b><span>⚙️ instruções de evento</span></div>
+    <div class="num"><b>365</b><span>💬 conversas de NPC</span></div>
+    <div class="num"><b>34</b><span>🧑‍🤝‍🧑 NPCs com “mapa de vida”</span></div>
+  </div>
+</section>
+
+<section class="caixa">
+  <h2>🔬 Placar das 38 perguntas técnicas</h2>
+  <div class="placar">
+    <div style="flex:17;background:var(--verde)">17 ✅</div>
+    <div style="flex:12;background:var(--azul)">12 🔧</div>
+    <div style="flex:8;background:var(--cinza);color:#eee">8 ⏳</div>
+    <div style="flex:1;background:var(--verm)">❌</div>
+  </div>
+  <div class="leg">
+    <span><i style="background:var(--verde)"></i>✅ dá direto (17)</span>
+    <span><i style="background:var(--azul)"></i>🔧 dá com truque (12)</span>
+    <span><i style="background:var(--cinza)"></i>⏳ só testando no PS4 (8)</span>
+    <span><i style="background:var(--verm)"></i>❌ não dá — já tem plano B (1)</span>
+  </div>
+  <p style="color:var(--apagado);margin:8px 0 0">Antes desta noite: 11 ✅ · 9 🔧 · 18 ⏳. O único ❌ é o botão novo no menu inicial — o plano B é abrir o Legado no primeiro segundo do “Novo Jogo”.</p>
+</section>
+
+<section class="caixa">
+  <h2>🧙 As 10 classes (montadas e conferidas)</h2>
+  <div class="classes">
+    <div class="cl"><img src="img/vagabundo.png" alt=""><b>Andarilho</b><small>fica</small></div>
+    <div class="cl"><img src="img/heroi.png" alt=""><b>Herói</b><small>fica</small></div>
+    <div class="cl"><img src="img/samurai.png" alt=""><b>Samurai</b><small>fica</small></div>
+    <div class="cl"><img src="img/confessor.png" alt=""><b>Confessor</b><small>fica</small></div>
+    <div class="cl"><img src="img/desventurado.png" alt=""><b>Miserável</b><small>fica</small></div>
+    <div class="cl nova"><img src="img/novas/lunar.png" alt=""><b>Cavaleiro Lunar</b><small>✨ nova · 🌕 Rennala</small></div>
+    <div class="cl nova"><img src="img/novas/sangue.png" alt=""><b>Cavaleiro de Sangue</b><small>✨ nova · 🩸 Mohg</small></div>
+    <div class="cl nova"><img src="img/novas/luanegra.png" alt=""><b>Feiticeiro da Lua Sombria</b><small>✨ nova · 🌙 Ranni</small></div>
+    <div class="cl nova"><img src="img/novas/monge.png" alt=""><b>Monge da Chama</b><small>✨ nova · 🔥</small></div>
+    <div class="cl nova"><img src="img/novas/dragao.png" alt=""><b>Caçador de Dragões</b><small>✨ nova · 🐉</small></div>
+  </div>
+  <p style="color:var(--apagado);margin:8px 0 0">Todas no nível 9, com arma, armadura e magias do próprio jogo. O programa conferiu: toda classe consegue usar o que carrega ✅.</p>
+</section>
+
+<section class="caixa">
+  <h2>✨ As 300 bênçãos</h2>
+  <div class="fam">
+    <div class="f"><span class="ic">🌳</span><b>Godrick</b><br>30</div>
+    <div class="f"><span class="ic">🌕</span><b>Rennala</b><br>30</div>
+    <div class="f"><span class="ic">🦁</span><b>Radahn</b><br>30</div>
+    <div class="f"><span class="ic">🐍</span><b>Rykard</b><br>30</div>
+    <div class="f"><span class="ic">🌺</span><b>Malenia</b><br>30</div>
+    <div class="f"><span class="ic">👑</span><b>Morgott</b><br>30</div>
+    <div class="f"><span class="ic">🩸</span><b>Mohg</b><br>30</div>
+    <div class="f"><span class="ic">🌙</span><b>Ranni</b><br>30</div>
+  </div>
+  <p style="margin:10px 0 0">+ <b>60 especiais</b> (duplas, de classe e de chefe) — essas são 🔒 surpresa.
+     Raridades: comum · incomum · rara · lendária. <b>150</b> entram na primeira versão.<br>
+     Técnica: <b>275</b> dão direto ✅ · <b>22</b> com truque 🔧 (regeneração) · <b>3</b> esperam teste ⏳.</p>
+</section>
+
+<section class="caixa">
+  <div class="cadeado"><span class="ic">🔒</span><b>Capítulos e chefes: esqueleto PRONTO</b><br>
+  <span style="color:var(--apagado)">O caminho é surpresa — só vai ver jogando. O programa já conferiu que a ordem funciona ✅</span></div>
+</section>
+
+<section class="caixa">
+  <h2>🧪 Ferramentas novas desta noite</h2>
+  <ul class="ferr">
+    <li>🔎 <b>Quem mexe nesta flag</b> — diz todo lugar do jogo que liga, desliga ou testa um “interruptor”.</li>
+    <li>🧑‍🤝‍🧑 <b>Mapa de vida dos NPCs</b> — 34 NPCs: onde aparecem e o que muda a história deles.</li>
+    <li>💡 <b>Gerador de ideias de bênção</b> — acha efeitos que o jogo já tem para cada família.</li>
+    <li>🏭 <b>Fábrica de eventos</b> — a planilha das bênçãos vira o código do mod sozinha.</li>
+    <li>🛡️ <b>Verificador de números</b> — 22.900 números nossos conferidos, 0 conflitos com o jogo.</li>
+    <li>📏 <b>Régua de dificuldade</b> — o jogo marca a força de cada região; serve para balancear.</li>
+  </ul>
+</section>
+
+<section class="caixa">
+  <h2>⏭️ Próximo passo</h2>
+  <p style="margin:0">🎮 Quando o PS4 voltar: tirar a cópia do jogo dele e fazer a <b>prova de vida</b> (um efeito simples aparecendo no jogo). Isso responde as 8 perguntas ⏳ de uma vez.</p>
+</section>
+
+<div class="rodape">⚜️ <a href="index.html">voltar às classes</a> · Legado · feito com carinho de madrugada 🌙</div>
+</main>
+<div id="zoom" onclick="this.style.display='none'"><img alt=""></div>
+<script>
+for (const im of document.querySelectorAll('.cl img')) im.onclick = () => { const z = document.getElementById('zoom'); z.querySelector('img').src = im.src; z.style.display = 'flex'; };
+</script>
+</body>
+</html>
