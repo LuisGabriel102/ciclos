@@ -8,7 +8,7 @@ const NOVAS = [
   { id:'sangue', nome:'Cavaleiro de Sangue', fam:'🩸 Mohg', a:[11,12,10,10,14,8,7,16], estilo:'Arcano e sangramento',
     kit:'Espada curva e selo; magia de sangue.', visual:'nobres de sangue de Mohgwyn', op:'Sem o Bandido, ninguém usa Arcano: esta classe cobre isso.' },
   { id:'luanegra', nome:'Feiticeiro da Lua Negra', fam:'🌙 Ranni', a:[10,15,9,8,12,16,10,8], estilo:'Feitiços de gelo e da lua',
-    kit:'Cajado, adaga e feitiços de frio.', visual:'traje da Bruxa da Neve (o da Ranni)', op:'Mago de gelo; parecido com o Astrólogo, que você manteve.' },
+    kit:'Cajado, adaga e feitiços de frio.', visual:'traje da Bruxa da Neve (o da Ranni)', op:'Escolhido por você no lugar do Astrólogo.', selo:'já escolhida' },
   { id:'jubavermelha', nome:'Cavaleiro Juba Vermelha', fam:'⭐ Radahn', a:[15,9,12,15,12,7,9,9], estilo:'Força, arco grande e gravidade',
     kit:'Espada grande, arco grande e escudo.', visual:'cavaleiros do exército do Radahn', op:'Força com tiro de longe. Concorre com o Caçador de Dragões.' },
   { id:'escarlate', nome:'Cavaleiro Escarlate', fam:'🌸 Malenia', a:[12,10,12,10,16,7,13,8], estilo:'Destreza, lança e podridão escarlate',
@@ -22,6 +22,7 @@ const NOVAS = [
 ];
 const SALVO_N = 'ciclos-novas-v1';
 let novas = JSON.parse(localStorage.getItem(SALVO_N) || '{}');
+novas.luanegra = true;
 function desenharNovas() {
   const g = document.getElementById('gradeNovas'); g.innerHTML = '';
   for (const c of NOVAS) {
@@ -41,8 +42,8 @@ function desenharNovas() {
   g.querySelectorAll('.foto').forEach(f => f.onclick = () => { const z = document.getElementById('zoom'); z.querySelector('img').src = f.dataset.zoom; z.style.display = 'flex'; });
   g.querySelectorAll('button').forEach(b => b.onclick = () => { novas[b.dataset.id] = !novas[b.dataset.id]; if (!novas[b.dataset.id]) delete novas[b.dataset.id]; desenharNovas(); });
   const q = NOVAS.filter(c => novas[c.id]);
-  document.getElementById('contNovas').innerHTML = `Escolhidas: <b>${q.length}</b> (4 vagas; 5 se você tirar mais uma original)` + (q.length ? ' — ' + q.map(c => c.nome).join(', ') : '');
-  document.getElementById('enviarNovas').disabled = q.length < 4 || q.length > 5;
+  document.getElementById('contNovas').innerHTML = `Escolhidas: <b>${q.length}</b> de 5 vagas (o Feiticeiro da Lua Negra já conta)` + (q.length ? ' — ' + q.map(c => c.nome).join(', ') : '');
+  document.getElementById('enviarNovas').disabled = q.length !== 5;
   localStorage.setItem(SALVO_N, JSON.stringify(novas));
 }
 document.getElementById('enviarNovas').onclick = async () => {
